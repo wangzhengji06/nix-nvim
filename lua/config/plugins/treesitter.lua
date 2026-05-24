@@ -1,5 +1,6 @@
 local parsers = {
 	"c",
+	"cpp",
 	"python",
 	"lua",
 	"vim",
@@ -12,6 +13,7 @@ local parsers = {
 
 local filetypes = {
 	"c",
+	"cpp",
 	"python",
 	"lua",
 	"vim",

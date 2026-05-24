@@ -13,7 +13,35 @@ return {
 		local dap = require("dap")
 		local dapui = require("dapui")
 
-    require("dap-python").setup("python")
+		require("dap-python").setup("python")
+
+		dap.adapters.lldb = {
+			type = "executable",
+			command = "lldb-dap",
+			name = "lldb",
+		}
+
+		dap.configurations.cpp = {
+			{
+				name = "Launch executable",
+				type = "lldb",
+				request = "launch",
+				program = function()
+					return vim.fn.input("Path to executable: ", vim.fn.getcwd() .. "/build/", "file")
+				end,
+				cwd = "${workspaceFolder}",
+				stopOnEntry = false,
+				args = function()
+					local input = vim.fn.input("Arguments: ")
+					if input == "" then
+						return {}
+					end
+					return vim.split(input, " ")
+				end,
+			},
+		}
+
+		dap.configurations.c = dap.configurations.cpp
 
 		-- Basic debugging keymaps, feel free to change to your liking!
 		vim.keymap.set("n", "<F5>", dap.continue, { desc = "Debug: Start/Continue" })
@@ -56,6 +84,5 @@ return {
 
 		-- Install golang specific config
 		-- require('dap-go').setup()
-		require("dap-python").setup()
 	end,
 }

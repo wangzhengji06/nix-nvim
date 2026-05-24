@@ -180,6 +180,15 @@ return {
 			--   },
 			-- },
 			ruff = {},
+			clangd = {
+				cmd = {
+					"clangd",
+					"--background-index",
+					"--clang-tidy",
+					"--completion-style=detailed",
+					"--header-insertion=iwyu",
+				},
+			},
 			jsonls = {},
 			sqlls = {},
 			yamlls = {},
