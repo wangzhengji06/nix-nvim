@@ -187,6 +187,7 @@ return {
 					"--clang-tidy",
 					"--completion-style=detailed",
 					"--header-insertion=iwyu",
+					"--query-driver=/nix/store/*/bin/clang,/nix/store/*/bin/clang++",
 				},
 			},
 			jsonls = {},
