@@ -1,5 +1,6 @@
--- Set leader FIRST (some plugins read it on load)
-vim.g.mapleader = " "
+-- <leader> and <localleader> are expanded when mappings are defined.
+vim.g.mapleader = "\\"
+vim.g.maplocalleader = "\\"
 
 -- Core options (Lua-native)
 vim.opt.expandtab = true
@@ -14,15 +15,11 @@ vim.opt.termguicolors = true -- better colors in terminals
 vim.opt.clipboard = "unnamedplus"
 
 -- Keymaps
-local map, opts = vim.keymap.set, { silent = true }
-map("n", "<C-k>", "<C-w>k", opts)
-map("n", "<C-j>", "<C-w>j", opts)
-map("n", "<C-h>", "<C-w>h", opts)
-map("n", "<C-l>", "<C-w>l", opts)
-map("n", "<space><space>x", "<cmd>source %<CR>")
-map("n", "<space>x", ":.lua<CR>")
-map("v", "<space>x", ":lua<CR>")
-map("n", "<leader>h", "<cmd>nohlsearch<CR>", { silent = true, desc = "Clear search" })
+local map = vim.keymap.set
+map("n", "<leader><leader>x", "<cmd>source %<CR>")
+map("n", "<leader>x", ":.lua<CR>")
+map("v", "<leader>x", ":lua<CR>")
+map("n", "<leader>/", "<cmd>nohlsearch<CR>", { silent = true, desc = "Clear search" })
 
 -- Quality of Life
 vim.api.nvim_create_autocmd("TextYankPost", {

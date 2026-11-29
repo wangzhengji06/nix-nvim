@@ -37,15 +37,15 @@ return {
 			-- Use pcall so Telescope still works even if fzf-native failed to build.
 			pcall(telescope.load_extension, "fzf")
 
-			vim.keymap.set("n", "<space>fh", builtin.help_tags, {
+			vim.keymap.set("n", "<leader>fh", builtin.help_tags, {
 				desc = "Telescope help tags",
 			})
 
-			vim.keymap.set("n", "<space>fd", builtin.find_files, {
+			vim.keymap.set("n", "<leader>fd", builtin.find_files, {
 				desc = "Telescope find files",
 			})
 
-			vim.keymap.set("n", "<space>en", function()
+			vim.keymap.set("n", "<leader>en", function()
 				builtin.find_files({
 					cwd = vim.fn.stdpath("config"),
 				})
@@ -53,7 +53,7 @@ return {
 				desc = "Find Neovim config files",
 			})
 
-			vim.keymap.set("n", "<space>ep", function()
+			vim.keymap.set("n", "<leader>ep", function()
 				builtin.find_files({
 					cwd = vim.fs.joinpath(vim.fn.stdpath("data"), "lazy"),
 				})
